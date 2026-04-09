@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wave Analy LED Control</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="led-shell">
+      <section class="panel led-hero">
+        <div>
+          <p class="eyebrow">LED Automation</p>
+          <h1>积分灯光控制</h1>
+          <p class="muted">对最近 N 秒加速度做梯形积分，按积分值分档映射设备颜色。</p>
+        </div>
+        <a class="ghost nav-link" href="/">回到示波页</a>
+      </section>
+
+      <section class="led-grid">
+        <aside class="panel led-sidebar">
+          <div class="stack">
+            <label>
+              <span>目标 Session</span>
+              <select id="session-select"></select>
+            </label>
+            <label>
+              <span>LED 设备 IP / Host</span>
+              <div class="input-with-action">
+                <input id="device-ip" placeholder="192.168.1.50" />
+                <button id="test-led" class="ghost" type="button">测试</button>
+              </div>
+            </label>
+            <label>
+              <span>亮度</span>
+              <input id="brightness" type="number" min="0" max="255" value="255" />
+            </label>
+            <label>
+              <span>积分窗口 (秒)</span>
+              <input id="score-window" type="number" min="1" max="120" value="10" step="1" />
+            </label>
+            <label>
+              <span>评估周期 (秒)</span>
+              <input id="eval-interval" type="number" min="1" max="120" value="10" step="1" />
+            </label>
+            <label class="toggle-row">
+              <span>主动控制</span>
+              <input id="auto-enabled" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>即时模式 (积分变化立刻推送)</span>
+              <input id="instant-mode" type="checkbox" />
+            </label>
+            <button id="refresh-sessions" class="ghost" type="button">刷新 Session</button>
+          </div>
+
+          <div class="led-status-card">
+            <div class="small">当前积分值</div>
+            <div id="current-score" class="metric-value">0.00</div>
+            <div id="current-band" class="small">未命中任何档位</div>
+            <div id="countdown" class="small">下一次评估: -</div>
+            <div class="color-preview-row">
+              <div id="current-color" class="color-preview"></div>
+              <span id="current-color-text" class="small">#000000</span>
+            </div>
+            <div id="status-text" class="small">等待连接数据流</div>
+          </div>
+        </aside>
+
+        <main class="panel led-main">
+          <div class="section-title">
+            <span>积分档位映射</span>
+            <button id="add-rule" class="ghost" type="button">新增档位</button>
+          </div>
+          <table class="rule-table">
+            <thead>
+              <tr>
+                <th>积分值区间</th>
+                <th>颜色</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rule-table-body"></tbody>
+          </table>
+          <p class="small">
+            计算方式：对窗口内样本做梯形积分 <code>&int; sqrt(ax&sup2; + ay&sup2; + az&sup2;) dt</code>，dt 取相邻采样点时间差（秒），跳过 &gt;2s 的间隙。
+          </p>
+        </main>
+      </section>
+    </div>
+
+    <script src="/led-control.js" defer></script>
+  </body>
+  </html>

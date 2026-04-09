@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wave Analy</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="panel sidebar">
+        <div class="panel-header">
+          <p class="eyebrow">Session</p>
+          <h1>在线示波与标注</h1>
+          <a class="ghost nav-link" href="/led-control.html">灯光控制页</a>
+        </div>
+
+        <form id="session-form" class="stack">
+          <label>
+            <span>会话名</span>
+            <input name="name" placeholder="phone_back" required />
+          </label>
+          <label>
+            <span>设备</span>
+            <input name="device" placeholder="esp32 / phone" />
+          </label>
+          <label>
+            <span>备注</span>
+            <textarea name="notes" rows="3" placeholder="贴背面，右手滑动"></textarea>
+          </label>
+          <button type="submit">创建会话</button>
+        </form>
+
+        <div class="stack">
+          <div class="section-title">
+            <span>会话列表</span>
+            <button id="refresh-sessions" class="ghost" type="button">刷新</button>
+          </div>
+          <div id="sessions" class="session-list"></div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="panel hero">
+          <div>
+            <p class="eyebrow">Oscilloscope</p>
+            <h2 id="current-session-name">未选择会话</h2>
+            <p id="session-meta" class="muted">先创建或选择一个会话，再开始发送 IMU 数据。</p>
+          </div>
+
+          <div class="hero-actions">
+            <label>
+              窗口
+              <select id="window-size">
+                <option value="300">300</option>
+                <option value="600" selected>600</option>
+                <option value="1200">1200</option>
+              </select>
+            </label>
+            <fieldset class="range-group">
+              <legend>Accel Y轴</legend>
+              <input id="accel-min" type="number" step="any" placeholder="min" />
+              <span>~</span>
+              <input id="accel-max" type="number" step="any" placeholder="max" />
+            </fieldset>
+            <fieldset class="range-group">
+              <legend>Gyro Y轴</legend>
+              <input id="gyro-min" type="number" step="any" placeholder="min" />
+              <span>~</span>
+              <input id="gyro-max" type="number" step="any" placeholder="max" />
+            </fieldset>
+            <label class="filter-label">
+              滤波
+              <select id="filter-size">
+                <option value="0">关</option>
+                <option value="3">中值 3</option>
+                <option value="5" selected>中值 5</option>
+                <option value="7">中值 7</option>
+                <option value="11">中值 11</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel chart-panel">
+          <div class="chart-wrap">
+            <canvas id="scope" width="1280" height="480"></canvas>
+          </div>
+          <div class="selection-bar">
+            <span id="selection-text">拖拽波形可选定标注时间段</span>
+            <button id="use-latest-range" class="ghost" type="button">使用最近 1 秒</button>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <section class="panel">
+            <div class="section-title">
+              <span>创建标注</span>
+            </div>
+            <form id="label-form" class="stack">
+              <label>
+                <span>开始时间 ms</span>
+                <input name="start_ms" type="number" required />
+              </label>
+              <label>
+                <span>结束时间 ms</span>
+                <input name="end_ms" type="number" required />
+              </label>
+              <label>
+                <span>gesture</span>
+                <input name="gesture" list="gesture-options" placeholder="tap" required />
+              </label>
+              <label>
+                <span>zone</span>
+                <input name="zone" list="zone-options" placeholder="center" required />
+              </label>
+              <label>
+                <span>备注</span>
+                <textarea name="comment" rows="2" placeholder="可选"></textarea>
+              </label>
+              <button type="submit">保存标注</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="section-title">
+              <span>标注记录</span>
+            </div>
+            <div id="labels" class="label-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <datalist id="gesture-options">
+      <option value="tap"></option>
+      <option value="swipe"></option>
+      <option value="press"></option>
+      <option value="idle"></option>
+    </datalist>
+
+    <datalist id="zone-options">
+      <option value="top_left"></option>
+      <option value="top_right"></option>
+      <option value="center"></option>
+      <option value="bottom_left"></option>
+      <option value="bottom_right"></option>
+    </datalist>
+
+    <script src="/app.js" defer></script>
+  </body>
+  </html>

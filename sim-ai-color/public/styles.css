@@ -1,0 +1,529 @@
+:root {
+  --bg-1: #f4ede4;
+  --bg-2: #d7e6e1;
+  --panel: rgba(255, 251, 247, 0.86);
+  --panel-border: rgba(68, 53, 35, 0.14);
+  --text: #2d241d;
+  --muted: #726457;
+  --accent: #d84d35;
+  --shadow: 0 26px 60px rgba(64, 44, 21, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 186, 120, 0.55), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(60, 152, 142, 0.38), transparent 28%),
+    linear-gradient(135deg, var(--bg-1), var(--bg-2));
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(340px, 480px) minmax(320px, 420px);
+  gap: 24px;
+  width: min(1280px, calc(100% - 32px));
+  margin: 24px auto;
+  align-items: start;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.intro-panel {
+  padding: 28px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1,
+h2,
+h3,
+button,
+input {
+  font-family: inherit;
+}
+
+h1 {
+  margin: 12px 0 14px;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.04;
+}
+
+.lead {
+  margin: 0 0 20px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.scene-switcher {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.scene-tab,
+.record-button,
+.secondary-button,
+.desktop-icon,
+.dock-app,
+.tap-target {
+  border: 0;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease;
+}
+
+.secondary-button,
+select {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.66);
+  color: var(--text);
+  border: 1px solid rgba(72, 54, 35, 0.12);
+}
+
+.scene-tab {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.66);
+  color: var(--text);
+}
+
+.scene-tab.active {
+  background: var(--accent);
+  color: #fff6ef;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.record-button {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ce4b37, #ec8b48);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 12px 24px rgba(216, 77, 53, 0.28);
+}
+
+.record-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.countdown {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.config-grid label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.config-grid input {
+  width: 100%;
+  border: 1px solid rgba(72, 54, 35, 0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.result-panel {
+  margin-top: 24px;
+  padding: 18px;
+  background: rgba(61, 46, 34, 0.92);
+  color: #f9efe7;
+}
+
+.debug-panel {
+  margin-top: 24px;
+  padding: 18px;
+}
+
+.help-text {
+  margin: 0 0 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.debug-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.prompt-editor {
+  width: 100%;
+  min-height: 280px;
+  border: 1px solid rgba(72, 54, 35, 0.12);
+  border-radius: 18px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--text);
+  font: 13px/1.6 Consolas, "SFMono-Regular", monospace;
+  resize: vertical;
+}
+
+.manual-led-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.manual-led-grid label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.manual-led-grid input,
+.manual-led-grid select {
+  width: 100%;
+}
+
+.manual-led-button {
+  margin-top: 14px;
+  width: 100%;
+}
+
+.log-panel {
+  margin-top: 18px;
+}
+
+.ai-panel {
+  margin-top: 18px;
+}
+
+.ai-debug-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.ai-debug-grid h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #f8dcc3;
+}
+
+.ai-debug-grid pre {
+  margin: 0;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f7f2ee;
+  font-size: 12px;
+  overflow: auto;
+  white-space: pre-wrap;
+  max-height: 260px;
+}
+
+#debug-log-output {
+  margin: 14px 0 0;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #d8f7e2;
+  font-size: 12px;
+  max-height: 280px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#result-output {
+  margin: 14px 0 0;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffd9ba;
+  font-size: 13px;
+  overflow: auto;
+}
+
+.phone-panel {
+  padding: 24px;
+}
+
+.phone-frame {
+  width: min(100%, 390px);
+  margin: 0 auto;
+  padding: 14px;
+  border-radius: 38px;
+  background: linear-gradient(180deg, rgba(36, 31, 27, 0.95), rgba(14, 11, 9, 0.98));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 28px 70px rgba(17, 14, 12, 0.44);
+}
+
+.phone-topbar {
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255, 244, 236, 0.92);
+  font-size: 12px;
+  padding: 4px 10px 10px;
+}
+
+.phone-screen {
+  height: 720px;
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.scene.active {
+  display: block;
+}
+
+.scene-xiaohongshu {
+  background: linear-gradient(180deg, #fff4ef, #f8ddd4);
+}
+
+.xh-header,
+.wechat-header {
+  padding: 18px 18px 10px;
+  display: flex;
+  gap: 16px;
+  font-weight: 700;
+}
+
+.xh-feed {
+  height: calc(100% - 56px);
+  padding: 8px 14px 18px;
+  display: grid;
+  gap: 16px;
+  overflow: auto;
+}
+
+.xh-card {
+  position: relative;
+  padding: 14px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 12px 26px rgba(175, 95, 71, 0.16);
+}
+
+.xh-cover {
+  height: 200px;
+  border-radius: 18px;
+  margin-bottom: 14px;
+}
+
+.gradient-a {
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.72), transparent 24%),
+    linear-gradient(135deg, #fc7b6b, #f3c1b2);
+}
+
+.gradient-b {
+  background:
+    radial-gradient(circle at top left, rgba(255, 245, 224, 0.62), transparent 18%),
+    linear-gradient(135deg, #ce7650, #edcf96);
+}
+
+.xh-meta {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tap-target {
+  background: rgba(216, 77, 53, 0.1);
+  padding: 10px 12px;
+  border-radius: 999px;
+}
+
+.scene-wechat {
+  background: linear-gradient(180deg, #efece4, #dcd7cb);
+}
+
+.chat-thread {
+  display: grid;
+  gap: 12px;
+  padding: 8px 16px 16px;
+}
+
+.bubble,
+.input-box {
+  border-radius: 18px;
+  padding: 12px 14px;
+  max-width: 78%;
+}
+
+.incoming {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.outgoing {
+  justify-self: end;
+  background: #a8e969;
+}
+
+.note {
+  max-width: fit-content;
+  background: rgba(79, 116, 64, 0.1);
+}
+
+.chat-input {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  gap: 10px;
+  padding: 14px;
+  background: rgba(235, 232, 225, 0.86);
+}
+
+.chat-input button {
+  border-radius: 14px;
+  background: rgba(83, 107, 76, 0.12);
+}
+
+.input-box {
+  background: rgba(255, 255, 255, 0.86);
+  color: #7d7a74;
+}
+
+.scene-desktop {
+  background: linear-gradient(180deg, #19405b, #35657f 48%, #9fc1d1);
+}
+
+.desktop-wallpaper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 212, 154, 0.36), transparent 24%),
+    radial-gradient(circle at 70% 34%, rgba(255, 255, 255, 0.28), transparent 18%);
+}
+
+.desktop-icons {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 14px;
+  padding: 24px 18px;
+}
+
+.desktop-icon {
+  justify-self: center;
+  width: 112px;
+  background: transparent;
+  color: white;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.icon-shape {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: block;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.icon-orange {
+  background: linear-gradient(135deg, #ff9253, #f0d676);
+}
+
+.icon-blue {
+  background: linear-gradient(135deg, #5ca5ff, #89d7ff);
+}
+
+.icon-green {
+  background: linear-gradient(135deg, #28d762, #9ef093);
+}
+
+.icon-yellow {
+  background: linear-gradient(135deg, #ffd84f, #fff0a5);
+}
+
+.dock {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 12px;
+  border-radius: 24px;
+  background: rgba(248, 251, 255, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.dock-app {
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+}
+
+.is-dragging {
+  transform: scale(1.04);
+  box-shadow: 0 14px 30px rgba(23, 18, 12, 0.2);
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .config-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .manual-led-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

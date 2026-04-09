@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+
+# Editors and local tooling
+.vscode/
+.idea/
+.claude/
+
+# Env files
+.env
+.env.*
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# Node.js
+node_modules/
+dist/
+
+# Go
+*.test
+coverage.out
+.gocache/
+
+# Local binaries
+wave_analy/wave_analy
+
+# Generated data
+wave_analy/data/
+wave_analy/data-bench/
+

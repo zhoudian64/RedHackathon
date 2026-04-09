@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sim AI Color</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel intro-panel">
+        <div class="eyebrow">Interaction Simulator</div>
+        <h1>手机交互模拟与情绪灯光联动</h1>
+        <p class="lead">
+          选择一个模拟界面，在浏览器里点击和拖动。系统会记录 10 秒操作，发送给兼容
+          Ollama / OpenAI 的接口做结构化判断，再按结果调整 LED 颜色。
+        </p>
+
+        <div class="scene-switcher" id="scene-switcher">
+          <button class="scene-tab active" data-scene="xiaohongshu">小红书</button>
+          <button class="scene-tab" data-scene="wechat">微信聊天</button>
+          <button class="scene-tab" data-scene="desktop">桌面</button>
+        </div>
+
+        <div class="controls">
+          <button id="record-button" class="record-button">开始 10 秒录制</button>
+          <div class="countdown" id="countdown">未开始</div>
+        </div>
+
+        <div class="config-grid">
+          <label>
+            模型 API Base URL
+            <input id="model-base-url" placeholder="http://127.0.0.1:11434" />
+          </label>
+          <label>
+            模型名称
+            <input id="model-name" placeholder="qwen2.5:7b-instruct" />
+          </label>
+          <label>
+            API Key
+            <input id="model-api-key" type="password" placeholder="可留空" />
+          </label>
+          <label>
+            Temperature
+            <input id="model-temperature" type="number" min="0" max="2" step="0.1" value="0.2" />
+          </label>
+          <label>
+            LED Base URL
+            <input id="led-base-url" placeholder="http://192.168.1.50" />
+          </label>
+        </div>
+
+        <section class="panel debug-panel">
+          <div class="result-header">
+            <h2>System Prompt</h2>
+            <div class="debug-actions">
+              <button id="reload-prompt-button" class="secondary-button">读取 MD</button>
+              <button id="save-prompt-button" class="secondary-button">保存 MD</button>
+            </div>
+          </div>
+          <p class="help-text">
+            这里编辑的是仓库里的 `docs/system-prompt.md`。你可以用 Markdown 写需求，保存后后续发给 AI 的 system prompt 就会按这里的内容走。
+          </p>
+          <textarea id="system-prompt-editor" class="prompt-editor" spellcheck="false"></textarea>
+        </section>
+
+        <section class="panel debug-panel">
+          <div class="result-header">
+            <h2>裸控制与连通性</h2>
+          </div>
+          <div class="debug-actions">
+            <button id="test-model-button" class="secondary-button">测试 AI 连接</button>
+            <button id="test-led-button" class="secondary-button">测试 LED 连接</button>
+          </div>
+          <div class="manual-led-grid">
+            <label>
+              Power
+              <select id="manual-led-power">
+                <option value="on">on</option>
+                <option value="off">off</option>
+              </select>
+            </label>
+            <label>
+              Brightness
+              <input id="manual-led-brightness" type="number" min="0" max="255" value="180" />
+            </label>
+            <label>
+              R
+              <input id="manual-led-r" type="number" min="0" max="255" value="255" />
+            </label>
+            <label>
+              G
+              <input id="manual-led-g" type="number" min="0" max="255" value="120" />
+            </label>
+            <label>
+              B
+              <input id="manual-led-b" type="number" min="0" max="255" value="80" />
+            </label>
+          </div>
+          <button id="send-manual-led-button" class="record-button manual-led-button">发送裸 LED 控制</button>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="result-header">
+            <h2>分析结果</h2>
+          </div>
+          <pre id="result-output">{
+  "status": "idle"
+}</pre>
+        </section>
+
+        <section class="panel result-panel ai-panel">
+          <div class="result-header">
+            <h2>AI 收发消息</h2>
+          </div>
+          <div class="ai-debug-grid">
+            <div>
+              <h3>发给 AI 的 System Prompt</h3>
+              <pre id="ai-system-output">[等待请求]</pre>
+            </div>
+            <div>
+              <h3>发给 AI 的 User Message</h3>
+              <pre id="ai-user-output">[等待请求]</pre>
+            </div>
+            <div>
+              <h3>AI 原始返回</h3>
+              <pre id="ai-raw-output">[等待请求]</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel result-panel log-panel">
+          <div class="result-header">
+            <h2>调试日志</h2>
+            <button id="clear-log-button" class="secondary-button">清空</button>
+          </div>
+          <pre id="debug-log-output">[ready] 等待操作</pre>
+        </section>
+      </section>
+
+      <section class="panel phone-panel">
+        <div class="phone-frame">
+          <div class="phone-topbar">
+            <span>9:41</span>
+            <span id="active-scene-label">小红书</span>
+            <span>5G</span>
+          </div>
+
+          <div class="phone-screen">
+            <section class="scene scene-xiaohongshu active" data-scene-root="xiaohongshu">
+              <div class="xh-header">
+                <span>发现</span>
+                <span>推荐</span>
+                <span>关注</span>
+              </div>
+              <div class="xh-feed">
+                <article class="xh-card draggable" data-item="beauty-post">
+                  <div class="xh-cover gradient-a"></div>
+                  <h3>今天把春日颜色涂到指尖</h3>
+                  <p>拖动卡片、点击喜欢、模拟浏览。</p>
+                  <div class="xh-meta">
+                    <button class="tap-target" data-item="like">❤ 2.3k</button>
+                    <button class="tap-target" data-item="save">☆ 收藏</button>
+                  </div>
+                </article>
+                <article class="xh-card draggable" data-item="travel-post">
+                  <div class="xh-cover gradient-b"></div>
+                  <h3>周末城市漫游路线</h3>
+                  <p>下滑、点开卡片或左右拖动切换位置。</p>
+                  <div class="xh-meta">
+                    <button class="tap-target" data-item="comment">💬 318</button>
+                    <button class="tap-target" data-item="share">⇪ 分享</button>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="scene scene-wechat" data-scene-root="wechat">
+              <div class="wechat-header">阿周</div>
+              <div class="chat-thread">
+                <div class="bubble incoming">晚上一起吃饭？</div>
+                <div class="bubble outgoing draggable" data-item="reply-bubble">好啊，我六点后到。</div>
+                <div class="bubble incoming">那我先去占位。</div>
+                <div class="bubble note tap-target" data-item="sticker">[点击发送表情]</div>
+              </div>
+              <div class="chat-input">
+                <button class="tap-target" data-item="voice">语音</button>
+                <div class="input-box draggable" data-item="input-box">拖动输入框 / 模拟输入区</div>
+                <button class="tap-target" data-item="send">发送</button>
+              </div>
+            </section>
+
+            <section class="scene scene-desktop" data-scene-root="desktop">
+              <div class="desktop-wallpaper"></div>
+              <div class="desktop-icons">
+                <button class="desktop-icon draggable" data-item="photos">
+                  <span class="icon-shape icon-orange"></span>
+                  <span>相册</span>
+                </button>
+                <button class="desktop-icon draggable" data-item="music">
+                  <span class="icon-shape icon-blue"></span>
+                  <span>音乐</span>
+                </button>
+                <button class="desktop-icon draggable" data-item="wechat">
+                  <span class="icon-shape icon-green"></span>
+                  <span>微信</span>
+                </button>
+                <button class="desktop-icon draggable" data-item="notes">
+                  <span class="icon-shape icon-yellow"></span>
+                  <span>便签</span>
+                </button>
+              </div>
+              <div class="dock">
+                <button class="dock-app tap-target" data-item="browser">浏览器</button>
+                <button class="dock-app tap-target" data-item="camera">相机</button>
+                <button class="dock-app tap-target" data-item="settings">设置</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
